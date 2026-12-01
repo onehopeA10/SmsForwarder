@@ -52,6 +52,7 @@ import cn.ppps.forwarder.utils.CommonUtils
 import cn.ppps.forwarder.utils.DataProvider
 import cn.ppps.forwarder.utils.EVENT_LOAD_APP_LIST
 import cn.ppps.forwarder.utils.EXTRA_UPDATE_NOTIFICATION
+import cn.ppps.forwarder.utils.ForegroundServiceCompat
 import cn.ppps.forwarder.utils.KEY_DEFAULT_SELECTION
 import cn.ppps.forwarder.utils.KeepAliveUtils
 import cn.ppps.forwarder.utils.LocationUtils
@@ -178,8 +179,6 @@ class SettingsFragment : BaseFragment<FragmentSettingsBinding?>(), View.OnClickL
         batterySetting(binding!!.layoutBatterySetting, binding!!.sbBatterySetting)
         //不在最近任务列表中显示
         switchExcludeFromRecents(binding!!.layoutExcludeFromRecents, binding!!.sbExcludeFromRecents)
-        //Cactus增强保活措施
-        switchEnableCactus(binding!!.sbEnableCactus, binding!!.scbPlaySilenceMusic, binding!!.scbOnePixelActivity, binding!!.layoutMusicInterval, binding!!.xsbMusicInterval)
         //接口请求失败重试时间间隔
         editRetryDelayTime(binding!!.xsbRetryTimes, binding!!.xsbDelayTime, binding!!.xsbTimeout)
 
@@ -717,7 +716,11 @@ class SettingsFragment : BaseFragment<FragmentSettingsBinding?>(), View.OnClickL
         } else {
             serviceIntent.action = action
         }
-        requireContext().startService(serviceIntent)
+        if (serviceIntent.action == ACTION_STOP) {
+            requireContext().startService(serviceIntent)
+        } else {
+            ForegroundServiceCompat.start(requireContext(), serviceIntent)
+        }
     }
 
     //接受短信指令
@@ -929,47 +932,6 @@ class SettingsFragment : BaseFragment<FragmentSettingsBinding?>(), View.OnClickL
                         tasks[0].setExcludeFromRecents(true)
                     }
                 }
-            }
-        }
-    }
-
-    //Cactus增强保活措施
-    @SuppressLint("UseSwitchCompatOrMaterialCode")
-    private fun switchEnableCactus(sbEnableCactus: SwitchButton, scbPlaySilenceMusic: SmoothCheckBox, scbOnePixelActivity: SmoothCheckBox, layoutMusicInterval: LinearLayout, xsbMusicInterval: XSeekBar) {
-        val layoutCactusOptional: LinearLayout = binding!!.layoutCactusOptional
-        val isEnable: Boolean = SettingUtils.enableCactus
-        sbEnableCactus.isChecked = isEnable
-        layoutCactusOptional.visibility = if (isEnable) View.VISIBLE else View.GONE
-        layoutMusicInterval.visibility = if (isEnable && SettingUtils.enablePlaySilenceMusic) View.VISIBLE else View.GONE
-
-        sbEnableCactus.setOnCheckedChangeListener { _: CompoundButton?, isChecked: Boolean ->
-            layoutCactusOptional.visibility = if (isChecked) View.VISIBLE else View.GONE
-            layoutMusicInterval.visibility = if (isChecked && SettingUtils.enablePlaySilenceMusic) View.VISIBLE else View.GONE
-            SettingUtils.enableCactus = isChecked
-            XToastUtils.warning(getString(R.string.need_to_restart))
-        }
-
-        scbPlaySilenceMusic.isChecked = SettingUtils.enablePlaySilenceMusic
-        scbPlaySilenceMusic.setOnCheckedChangeListener { _: SmoothCheckBox, isChecked: Boolean ->
-            SettingUtils.enablePlaySilenceMusic = isChecked
-            layoutMusicInterval.visibility = if (isChecked) View.VISIBLE else View.GONE
-            XToastUtils.warning(getString(R.string.need_to_restart))
-        }
-
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
-            binding!!.layoutOnePixelActivity.visibility = View.VISIBLE
-        }
-        scbOnePixelActivity.isChecked = SettingUtils.enableOnePixelActivity
-        scbOnePixelActivity.setOnCheckedChangeListener { _: SmoothCheckBox, isChecked: Boolean ->
-            SettingUtils.enableOnePixelActivity = isChecked
-            XToastUtils.warning(getString(R.string.need_to_restart))
-        }
-
-        xsbMusicInterval.setDefaultValue(SettingUtils.musicInterval)
-        xsbMusicInterval.setOnSeekBarListener { _: XSeekBar?, newValue: Int ->
-            if (newValue != SettingUtils.musicInterval) {
-                SettingUtils.musicInterval = newValue
-                XToastUtils.warning(getString(R.string.need_to_restart))
             }
         }
     }
@@ -1238,7 +1200,17 @@ class SettingsFragment : BaseFragment<FragmentSettingsBinding?>(), View.OnClickL
         init {
             put(
                 "Xiaomi", listOf(
-                    "com.miui.securitycenter/com.miui.permcenter.autostart.AutoStartManagementActivity",  //MIUI10_9.8.1(9.0)
+                    "com.miui.powerkeeper/.ui.HiddenAppsConfigActivity",
+                    "com.miui.securitycenter/com.miui.powercenter.PowerSettings",
+                    "com.miui.securitycenter/com.miui.permcenter.autostart.AutoStartManagementActivity",
+                    "com.miui.securitycenter"
+                )
+            )
+            put(
+                "Redmi", listOf(
+                    "com.miui.powerkeeper/.ui.HiddenAppsConfigActivity",
+                    "com.miui.securitycenter/com.miui.powercenter.PowerSettings",
+                    "com.miui.securitycenter/com.miui.permcenter.autostart.AutoStartManagementActivity",
                     "com.miui.securitycenter"
                 )
             )

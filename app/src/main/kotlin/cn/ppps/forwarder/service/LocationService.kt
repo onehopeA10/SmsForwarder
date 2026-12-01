@@ -1,24 +1,38 @@
 package cn.ppps.forwarder.service
 
 import android.annotation.SuppressLint
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.ServiceInfo
+import android.graphics.Color
 import android.location.Location
 import android.location.LocationManager
+import android.os.Build
 import android.os.IBinder
+import androidx.core.app.NotificationCompat
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
 import com.google.gson.Gson
 import cn.ppps.forwarder.App
+import cn.ppps.forwarder.R
+import cn.ppps.forwarder.activity.MainActivity
 import cn.ppps.forwarder.entity.LocationInfo
 import cn.ppps.forwarder.utils.ACTION_RESTART
 import cn.ppps.forwarder.utils.ACTION_START
 import cn.ppps.forwarder.utils.ACTION_STOP
+import cn.ppps.forwarder.utils.ForegroundServiceCompat
 import cn.ppps.forwarder.utils.HttpServerUtils
+import cn.ppps.forwarder.utils.LOCATION_CHANNEL_ID
+import cn.ppps.forwarder.utils.LOCATION_CHANNEL_NAME
+import cn.ppps.forwarder.utils.LOCATION_NOTIFY_ID
 import cn.ppps.forwarder.utils.LocationUtils
 import cn.ppps.forwarder.utils.LocationProviderPicker
 import cn.ppps.forwarder.utils.Log
@@ -51,6 +65,8 @@ class LocationService : Service() {
         var isRunning = false
     }
 
+    private var locationReceiverRegistered = false
+
     override fun onBind(p0: Intent?): IBinder? {
         return null
     }
@@ -58,11 +74,17 @@ class LocationService : Service() {
     override fun onCreate() {
         Log.i(TAG, "onCreate: ")
         super.onCreate()
+        createNotificationChannel()
+        startForegroundNotification()
 
-        if (!SettingUtils.enableLocation) return
+        if (!SettingUtils.enableLocation) {
+            stopSelf()
+            return
+        }
 
         //注册广播接收器
         registerReceiver(locationStatusReceiver, IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION))
+        locationReceiverRegistered = true
         startService()
     }
 
@@ -72,9 +94,15 @@ class LocationService : Service() {
         Log.i(TAG, "onStartCommand: ${intent.action}")
 
         when {
-            intent.action == ACTION_START && !isRunning -> startService()
+            intent.action == ACTION_START && !isRunning -> {
+                startForegroundNotification()
+                startService()
+            }
             intent.action == ACTION_STOP && isRunning -> stopService()
-            intent.action == ACTION_RESTART -> restartLocation()
+            intent.action == ACTION_RESTART -> {
+                startForegroundNotification()
+                restartLocation()
+            }
         }
         return START_STICKY
     }
@@ -83,14 +111,55 @@ class LocationService : Service() {
         Log.i(TAG, "onDestroy: ")
         super.onDestroy()
 
-        if (!SettingUtils.enableLocation) return
         stopService()
-        //在 Service 销毁时记得注销广播接收器
-        unregisterReceiver(locationStatusReceiver)
+        if (locationReceiverRegistered) {
+            unregisterReceiver(locationStatusReceiver)
+            locationReceiverRegistered = false
+        }
+    }
+
+    private fun startForegroundNotification() {
+        ForegroundServiceCompat.startForeground(
+            this,
+            LOCATION_NOTIFY_ID,
+            createNotification(),
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+        )
+    }
+
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val channel = NotificationChannel(
+            LOCATION_CHANNEL_ID,
+            LOCATION_CHANNEL_NAME,
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            description = getString(R.string.notification_location_content)
+            enableLights(false)
+            lightColor = Color.GREEN
+            enableVibration(false)
+            setShowBadge(false)
+        }
+        (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(channel)
+    }
+
+    private fun createNotification(): Notification {
+        val notificationIntent = Intent(this, MainActivity::class.java)
+        val flags = if (Build.VERSION.SDK_INT >= 30) PendingIntent.FLAG_IMMUTABLE else PendingIntent.FLAG_UPDATE_CURRENT
+        val pendingIntent = PendingIntent.getActivity(this, 1, notificationIntent, flags)
+        return NotificationCompat.Builder(this, LOCATION_CHANNEL_ID)
+            .setContentTitle(getString(R.string.app_name))
+            .setContentText(getString(R.string.notification_location_content))
+            .setSmallIcon(R.drawable.ic_forwarder)
+            .setContentIntent(pendingIntent)
+            .setOngoing(true)
+            .setSilent(true)
+            .build()
     }
 
     private fun startService() {
         try {
+            startForegroundNotification()
             //清空缓存
             HttpServerUtils.apiLocationCache = LocationInfo()
             TaskUtils.locationInfoOld = LocationInfo()

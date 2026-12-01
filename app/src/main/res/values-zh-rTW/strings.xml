@@ -140,6 +140,7 @@
 
     <string name="app_name">簡訊轉發器</string>
     <string name="notification_content">不僅只轉發簡訊，備用機必備神器！\n免費開源，禁止販賣！</string>
+    <string name="notification_location_content">定位服務運行中</string>
     <!--Common-->
     <string name="cancel">取消</string>
     <string name="discard">丟棄</string>
@@ -372,7 +373,7 @@
     <string name="custom_template_tips">Tip：按需插入內容標籤；留空使用默認模版</string>
     <string name="insert_sender">來源號碼</string>
     <string name="battery_setting">忽略電池優化設置</string>
-    <string name="battery_setting_tips">請設置為手動管理：允許自啟動、允許關聯啟動、允許後台運行</string>
+    <string name="battery_setting_tips">請設置為無限制：允許自啟動、允許關聯啟動、允許後台運行；小米/澎湃還需鎖定最近任務卡片</string>
     <string name="unknown_number">未知號碼</string>
     <string name="unknown_area">未知歸屬地</string>
     <string name="unsupport">您的手機不支持此設置</string>
@@ -723,7 +724,7 @@
     <string name="auto_start_unknown">未知手機品牌：需要自主查看設置操作</string>
     <string name="auto_start_huawei"><![CDATA[華為手機：應用啟動管理 -> 關閉應用開關 -> 打開允許自啟動]]></string>
     <string name="auto_start_honor"><![CDATA[榮耀手機：應用啟動管理 -> 關閉應用開關 -> 打開允許自啟動]]></string>
-    <string name="auto_start_xiaomi"><![CDATA[小米手機：授權管理 -> 自啟動管理 -> 允許應用自啟動]]></string>
+    <string name="auto_start_xiaomi"><![CDATA[小米/澎湃：應用資訊 -> 省電策略=無限制；自啟動/關聯啟動/後台運行全開；最近任務鎖定卡片]]></string>
     <string name="auto_start_oppo"><![CDATA[OPPO手機：權限隱私 -> 自啟動管理 -> 允許應用自啟動]]></string>
     <string name="auto_start_vivo"><![CDATA[vivo手機：權限管理 -> 自啟動 -> 允許應用自啟動]]></string>
     <string name="auto_start_meizu"><![CDATA[魅族手機：權限管理 -> 後台管理 -> 點擊應用 -> 允許後台運行]]></string>
@@ -1258,5 +1259,5 @@
     <string name="bluetooth_not_supported">不支援藍牙裝置</string>
     <string name="start_discovery">搜索裝置</string>
     <string name="invalid_bluetooth_mac_address">藍牙裝置MAC地址無效，例如：AA:BB:CC:DD:EE:FF</string>
-    <string name="auto_start_redmi"><![CDATA[紅米手機：授權管理 -> 自啟動管理 -> 允許應用自啟動]]></string>
+    <string name="auto_start_redmi"><![CDATA[紅米/澎湃：應用資訊 -> 省電策略=無限制；自啟動/關聯啟動/後台運行全開；最近任務鎖定卡片]]></string>
 </resources>

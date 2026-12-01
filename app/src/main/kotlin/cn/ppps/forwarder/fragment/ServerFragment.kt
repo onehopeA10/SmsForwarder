@@ -21,6 +21,7 @@ import cn.ppps.forwarder.service.HttpServerService
 import cn.ppps.forwarder.service.LocationService
 import cn.ppps.forwarder.utils.ACTION_RESTART
 import cn.ppps.forwarder.utils.ACTION_UPDATE_NOTIFICATION
+import cn.ppps.forwarder.utils.ForegroundServiceCompat
 import cn.ppps.forwarder.utils.Base64
 import cn.ppps.forwarder.utils.HTTP_SERVER_PORT
 import cn.ppps.forwarder.utils.HttpServerUtils
@@ -317,7 +318,7 @@ class ServerFragment : BaseFragment<FragmentServerBinding?>(), View.OnClickListe
             //重启前台服务，启动/停止定位服务
             val serviceIntent = Intent(requireContext(), LocationService::class.java)
             serviceIntent.action = ACTION_RESTART
-            requireContext().startService(serviceIntent)
+            ForegroundServiceCompat.start(requireContext(), serviceIntent)
         }
 
     }

@@ -39,6 +39,7 @@ import cn.ppps.forwarder.fragment.TasksFragment
 import cn.ppps.forwarder.service.ForegroundService
 import cn.ppps.forwarder.utils.ACTION_START
 import cn.ppps.forwarder.utils.CommonUtils.Companion.restartApplication
+import cn.ppps.forwarder.utils.ForegroundServiceCompat
 import cn.ppps.forwarder.utils.EVENT_LOAD_APP_LIST
 import cn.ppps.forwarder.utils.FRPC_LIB_DOWNLOAD_URL
 import cn.ppps.forwarder.utils.FRPC_LIB_VERSION
@@ -129,11 +130,7 @@ class MainActivity : BaseActivity<ActivityMainBinding?>(), DrawerAdapter.OnItemS
                     if (!ForegroundService.isRunning) {
                         val serviceIntent = Intent(getTopActivity(), ForegroundService::class.java)
                         serviceIntent.action = ACTION_START
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                            startForegroundService(serviceIntent)
-                        } else {
-                            startService(serviceIntent)
-                        }
+                        ForegroundServiceCompat.start(getTopActivity(), serviceIntent)
                     }
                 }
             })

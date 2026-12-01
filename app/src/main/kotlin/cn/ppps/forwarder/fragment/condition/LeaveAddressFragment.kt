@@ -13,6 +13,7 @@ import cn.ppps.forwarder.databinding.FragmentTasksConditionLeaveAddressBinding
 import cn.ppps.forwarder.entity.condition.LocationSetting
 import cn.ppps.forwarder.service.LocationService
 import cn.ppps.forwarder.utils.ACTION_START
+import cn.ppps.forwarder.utils.ForegroundServiceCompat
 import cn.ppps.forwarder.utils.HttpServerUtils
 import cn.ppps.forwarder.utils.KEY_BACK_DATA_CONDITION
 import cn.ppps.forwarder.utils.KEY_BACK_DESCRIPTION_CONDITION
@@ -174,7 +175,7 @@ class LeaveAddressFragment : BaseFragment<FragmentTasksConditionLeaveAddressBind
                                 SettingUtils.enableLocation = true
                                 val serviceIntent = Intent(requireContext(), LocationService::class.java)
                                 serviceIntent.action = ACTION_START
-                                requireContext().startService(serviceIntent)
+                                ForegroundServiceCompat.start(requireContext(), serviceIntent)
                             }.show()
                         return
                     }

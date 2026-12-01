@@ -31,6 +31,7 @@ import cn.ppps.forwarder.service.HttpServerService
 import cn.ppps.forwarder.service.LocationService
 import cn.ppps.forwarder.utils.ACTION_RESTART
 import cn.ppps.forwarder.utils.Base64
+import cn.ppps.forwarder.utils.ForegroundServiceCompat
 import cn.ppps.forwarder.utils.CacheUtils
 import cn.ppps.forwarder.utils.EVENT_ALARM_ACTION
 import cn.ppps.forwarder.utils.EVENT_TOAST_ERROR
@@ -218,7 +219,7 @@ class ActionWorker(context: Context, params: WorkerParameters) : CoroutineWorker
                         if (settingsSetting.enableLocation) {
                             val serviceIntent = Intent(App.context, LocationService::class.java)
                             serviceIntent.action = ACTION_RESTART
-                            App.context.startService(serviceIntent)
+                            ForegroundServiceCompat.start(App.context, serviceIntent)
                         }
 
                         if (settingsSetting.enableLoadAppList) {

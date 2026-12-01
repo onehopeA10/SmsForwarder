@@ -1,7 +1,6 @@
 package cn.ppps.forwarder.fragment
 
 import android.content.Intent
-import android.os.Build
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -19,6 +18,7 @@ import cn.ppps.forwarder.database.viewmodel.FrpcViewModel
 import cn.ppps.forwarder.databinding.FragmentFrpcsBinding
 import cn.ppps.forwarder.service.ForegroundService
 import cn.ppps.forwarder.utils.ACTION_START
+import cn.ppps.forwarder.utils.ForegroundServiceCompat
 import cn.ppps.forwarder.utils.EVENT_FRPC_DELETE_CONFIG
 import cn.ppps.forwarder.utils.EVENT_FRPC_RUNNING_ERROR
 import cn.ppps.forwarder.utils.EVENT_FRPC_RUNNING_SUCCESS
@@ -155,11 +155,7 @@ class FrpcFragment : BaseFragment<FragmentFrpcsBinding?>(), FrpcPagingAdapter.On
                 if (!ForegroundService.isRunning) {
                     val serviceIntent = Intent(requireContext(), ForegroundService::class.java)
                     serviceIntent.action = ACTION_START
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        requireContext().startForegroundService(serviceIntent)
-                    } else {
-                        requireContext().startService(serviceIntent)
-                    }
+                    ForegroundServiceCompat.start(requireContext(), serviceIntent)
                 }
 
                 if (Frpclib.isRunning(item.uid)) {

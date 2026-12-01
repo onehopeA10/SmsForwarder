@@ -7,6 +7,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.media.AudioAttributes
@@ -36,6 +37,7 @@ import cn.ppps.forwarder.utils.FRONT_CHANNEL_ID
 import cn.ppps.forwarder.utils.FRONT_CHANNEL_NAME
 import cn.ppps.forwarder.utils.FRONT_NOTIFY_ID
 import cn.ppps.forwarder.utils.FlashUtils
+import cn.ppps.forwarder.utils.ForegroundServiceCompat
 import cn.ppps.forwarder.utils.INTENT_FRPC_APPLY_FILE
 import cn.ppps.forwarder.utils.HttpServerUtils
 import cn.ppps.forwarder.utils.Log
@@ -224,25 +226,24 @@ class ForegroundService : Service() {
         //纯客户端模式
         if (SettingUtils.enablePureClientMode) return START_NOT_STICKY
 
-        if (intent != null) {
-            when (intent.action) {
-                ACTION_START -> {
-                    startForegroundService()
-                }
+        //START_STICKY 被系统重建时 intent 为 null，按 ACTION_START 处理，否则服务不会重新进入前台
+        when (intent?.action ?: ACTION_START) {
+            ACTION_START -> {
+                startForegroundService()
+            }
 
-                ACTION_STOP -> {
-                    stopForegroundService()
-                }
+            ACTION_STOP -> {
+                stopForegroundService()
+            }
 
-                ACTION_UPDATE_NOTIFICATION -> {
-                    updateNotification(foregroundNotificationContent())
-                }
+            ACTION_UPDATE_NOTIFICATION -> {
+                updateNotification(foregroundNotificationContent())
+            }
 
-                ACTION_STOP_ALARM -> {
-                    alarmPlayer?.release()
-                    alarmPlayer = null
-                    updateNotification(SettingUtils.notifyContent)
-                }
+            ACTION_STOP_ALARM -> {
+                alarmPlayer?.release()
+                alarmPlayer = null
+                updateNotification(SettingUtils.notifyContent)
             }
         }
         return START_STICKY
@@ -266,7 +267,12 @@ class ForegroundService : Service() {
         isRunning = true
 
         val notification = createNotification(foregroundNotificationContent())
-        startForeground(FRONT_NOTIFY_ID, notification)
+        ForegroundServiceCompat.startForeground(
+            this,
+            FRONT_NOTIFY_ID,
+            notification,
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+        )
 
         try {
             //开关通知监听服务

@@ -139,6 +139,7 @@
 
     <string name="app_name">SmsForwarder</string>
     <string name="notification_content">Not only forwarding messages, \nbut also a must-have for backup devices!\nFree and open source, no selling!</string>
+    <string name="notification_location_content">Location service is running</string>
     <!--Common-->
     <string name="cancel">Cancel</string>
     <string name="discard">Discard</string>
@@ -371,7 +372,7 @@
     <string name="custom_template_tips">Tip: Insert labels as needed; Leave blank to apply default template</string>
     <string name="insert_sender">Phone</string>
     <string name="battery_setting">Battery Optimization</string>
-    <string name="battery_setting_tips">Set it to manual management, including automatic startup, associated startup, and background running</string>
+    <string name="battery_setting_tips">Set unrestricted: allow autostart, associated start, and background running; on Xiaomi/HyperOS also lock the recents card</string>
     <string name="unknown_number">Unknown Number</string>
     <string name="unknown_area">Unknown Area</string>
     <string name="unsupport">Your phone does not support this setting</string>
@@ -722,7 +723,7 @@
     <string name="auto_start_unknown">Unknown brand: You need to check the settings yourself</string>
     <string name="auto_start_huawei"><![CDATA[Huawei: Application startup management -> turn off the application switch -> turn on allow self-starting]]></string>
     <string name="auto_start_honor"><![CDATA[Honor: Application startup management -> turn off the application switch -> turn on allow self-starting]]></string>
-    <string name="auto_start_xiaomi"><![CDATA[XiaoMi: Authorization Management -> Self-Start Management -> Allow Apps to Self-Start]]></string>
+    <string name="auto_start_xiaomi"><![CDATA[Xiaomi/HyperOS: App info -> Battery saver = Unrestricted; allow autostart/associated start/background; lock recents card]]></string>
     <string name="auto_start_oppo"><![CDATA[OPPO: Permissions Privacy -> Self-Start Management -> Allow Apps to Self-Start]]></string>
     <string name="auto_start_vivo"><![CDATA[VIVO: Permission Management -> Self-Start -> Allow Apps to Self-Start]]></string>
     <string name="auto_start_meizu"><![CDATA[MeiZu: Permission Management -> Background Management -> Click Apply -> Allow Background Running]]></string>
@@ -1256,5 +1257,5 @@
     <string name="bluetooth_not_supported">Bluetooth not supported.</string>
     <string name="start_discovery">Discovery</string>
     <string name="invalid_bluetooth_mac_address">Bluetooth Mac Address is invalid, eg. AA:BB:CC:DD:EE:FF</string>
-    <string name="auto_start_redmi"><![CDATA[RedMi: Authorization Management -> Self-Start Management -> Allow Apps to Self-Start]]></string>
+    <string name="auto_start_redmi"><![CDATA[Redmi/HyperOS: App info -> Battery saver = Unrestricted; allow autostart/associated start/background; lock recents card]]></string>
 </resources>

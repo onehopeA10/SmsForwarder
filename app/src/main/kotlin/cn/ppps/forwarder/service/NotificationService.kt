@@ -3,6 +3,7 @@ package cn.ppps.forwarder.service
 import android.annotation.SuppressLint
 import android.app.Notification
 import android.content.ComponentName
+import android.content.Intent
 import android.os.Build
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
@@ -12,6 +13,8 @@ import androidx.work.workDataOf
 import cn.ppps.forwarder.core.Core
 import cn.ppps.forwarder.database.entity.Rule
 import cn.ppps.forwarder.entity.MsgInfo
+import cn.ppps.forwarder.utils.ACTION_START
+import cn.ppps.forwarder.utils.ForegroundServiceCompat
 import cn.ppps.forwarder.utils.Log
 import cn.ppps.forwarder.utils.PACKAGE_NAME
 import cn.ppps.forwarder.utils.SettingUtils
@@ -30,19 +33,25 @@ class NotificationService : NotificationListenerService() {
 
     override fun onListenerConnected() {
         Log.d(TAG, "onListenerConnected")
+        ensureForegroundService()
     }
 
     override fun onListenerDisconnected() {
         //纯客户端模式
         if (SettingUtils.enablePureClientMode) return
 
-        //总开关
-        if (!SettingUtils.enableAppNotify) return
-
         Log.d(TAG, "通知侦听器断开连接 - 请求重新绑定")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            requestRebind(ComponentName(this, NotificationListenerService::class.java))
+            requestRebind(ComponentName(this, NotificationService::class.java))
         }
+    }
+
+    private fun ensureForegroundService() {
+        if (SettingUtils.enablePureClientMode) return
+        if (ForegroundService.isRunning) return
+        val serviceIntent = Intent(this, ForegroundService::class.java)
+        serviceIntent.action = ACTION_START
+        ForegroundServiceCompat.start(this, serviceIntent)
     }
 
     @SuppressLint("DiscouragedPrivateApi")

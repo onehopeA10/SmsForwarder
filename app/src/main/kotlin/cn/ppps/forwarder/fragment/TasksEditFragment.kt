@@ -571,7 +571,7 @@ class TasksEditFragment : BaseFragment<FragmentTasksEditBinding?>(), View.OnClic
                                 SettingUtils.enableLocation = true
                                 val serviceIntent = Intent(requireContext(), LocationService::class.java)
                                 serviceIntent.action = ACTION_START
-                                requireContext().startService(serviceIntent)
+                                ForegroundServiceCompat.start(requireContext(), serviceIntent)
                             }.show()
                         return
                     }

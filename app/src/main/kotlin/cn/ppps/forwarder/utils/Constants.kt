@@ -67,9 +67,6 @@ const val SP_SILENT_PERIOD_END = "silent_period_end"
 const val SP_ENABLE_SILENT_PERIOD_LOGS = "enable_silent_period_logs"
 
 const val SP_ENABLE_EXCLUDE_FROM_RECENTS = "enable_exclude_from_recents"
-const val SP_ENABLE_PLAY_SILENCE_MUSIC = "enable_play_silence_music"
-const val SP_ENABLE_ONE_PIXEL_ACTIVITY = "enable_one_pixel_activity"
-const val SP_MUSIC_INTERVAL = "music_interval"
 
 const val SP_REQUEST_RETRY_TIMES = "request_retry_times"
 const val SP_REQUEST_DELAY_TIME = "request_delay_time"
@@ -98,12 +95,6 @@ const val SP_LOCATION_MIN_DISTANCE = "location_min_distance"
 const val SP_BLUETOOTH = "enable_bluetooth"
 const val SP_BLUETOOTH_SCAN_INTERVAL = "bluetooth_scan_interval"
 const val SP_BLUETOOTH_IGNORE_ANONYMOUS = "bluetooth_ignore_anonymous"
-
-const val SP_ENABLE_CACTUS = "enable_cactus"
-const val CACTUS_TIMER = "cactus_timer"
-const val CACTUS_LAST_TIMER = "cactus_last_timer"
-const val CACTUS_DATE = "cactus_date"
-const val CACTUS_END_DATE = "cactus_end_date"
 
 //规则相关
 const val STATUS_ON = 1
@@ -155,6 +146,9 @@ const val TYPE_SOCKET = 15
 const val FRONT_NOTIFY_ID = 0x1010
 const val FRONT_CHANNEL_ID = "cn.ppps.forwarder"
 const val FRONT_CHANNEL_NAME = "SmsForwarder Foreground Service"
+const val LOCATION_NOTIFY_ID = 0x1011
+const val LOCATION_CHANNEL_ID = "cn.ppps.forwarder.location"
+const val LOCATION_CHANNEL_NAME = "SmsForwarder Location Service"
 
 //Frp内网穿透
 const val FRPC_LIB_DOWNLOAD_URL = "https://xupdate.ppps.cn/uploads/%s/%s/libgojni.so"
