@@ -137,11 +137,11 @@ class SettingUtils private constructor() {
         //设置电量消耗：低电耗
         var locationPowerRequirement: Int by SharedPreference(SP_LOCATION_POWER_REQUIREMENT, Criteria.POWER_LOW)
 
-        //设置位置更新最小时间间隔（单位：毫秒）； 默认间隔：10000毫秒，最小间隔：1000毫秒
-        var locationMinInterval: Long by SharedPreference(SP_LOCATION_MIN_INTERVAL, 10000L)
+        //设置位置更新最小时间间隔（单位：毫秒）； 默认间隔：60000毫秒，最小间隔：1000毫秒
+        var locationMinInterval: Long by SharedPreference(SP_LOCATION_MIN_INTERVAL, 60000L)
 
-        //设置位置更新最小距离（单位：米）；默认距离：0米
-        var locationMinDistance: Int by SharedPreference(SP_LOCATION_MIN_DISTANCE, 0)
+        //设置位置更新最小距离（单位：米）；默认距离：50米
+        var locationMinDistance: Int by SharedPreference(SP_LOCATION_MIN_DISTANCE, 50)
 
         //是否跟随系统语言
         //var isFlowSystemLanguage: Boolean by SharedPreference(SP_IS_FLOW_SYSTEM_LANGUAGE, false)
@@ -149,8 +149,8 @@ class SettingUtils private constructor() {
         //是否启用发现蓝牙设备服务
         var enableBluetooth: Boolean by SharedPreference(SP_BLUETOOTH, false)
 
-        //扫描蓝牙设备间隔
-        var bluetoothScanInterval: Long by SharedPreference(SP_BLUETOOTH_SCAN_INTERVAL, 10000L)
+        //扫描蓝牙设备间隔（默认 60 秒）
+        var bluetoothScanInterval: Long by SharedPreference(SP_BLUETOOTH_SCAN_INTERVAL, 60000L)
 
         //是否忽略匿名设备
         var bluetoothIgnoreAnonymous: Boolean by SharedPreference(SP_BLUETOOTH_IGNORE_ANONYMOUS, true)

@@ -10,7 +10,6 @@ import android.content.IntentFilter
 import android.location.Geocoder
 import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
-import androidx.multidex.MultiDex
 import androidx.work.Configuration
 import androidx.work.WorkManager
 import cn.ppps.forwarder.core.Core
@@ -125,8 +124,6 @@ class App : Application(), Configuration.Provider by Core {
         //super.attachBaseContext(base)
         // 绑定语种
         super.attachBaseContext(MultiLanguages.attach(base))
-        //解决4.x运行崩溃的问题
-        MultiDex.install(this)
     }
 
     override fun onCreate() {

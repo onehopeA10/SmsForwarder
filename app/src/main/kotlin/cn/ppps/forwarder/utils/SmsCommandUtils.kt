@@ -17,10 +17,9 @@ import com.xuexiang.xutil.security.CipherUtils
 import com.xuexiang.xutil.system.DeviceUtils
 import frpclib.Frpclib
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 
-@Suppress("OPT_IN_USAGE", "DeferredResultUnused", "DEPRECATION")
+@Suppress("DEPRECATION")
 class SmsCommandUtils {
 
     companion object {
@@ -48,7 +47,7 @@ class SmsCommandUtils {
                         return false
                     }
 
-                    GlobalScope.async(Dispatchers.IO) {
+                    (App.context.applicationContext as App).applicationScope.launch(Dispatchers.IO) {
                         val frpcList = if (param.isEmpty()) {
                             Core.frpc.getAutorun()
                         } else {
@@ -58,7 +57,7 @@ class SmsCommandUtils {
 
                         if (frpcList.isEmpty()) {
                             Log.d(TAG, "没有需要操作的Frpc")
-                            return@async
+                            return@launch
                         }
 
                         for (frpc in frpcList) {

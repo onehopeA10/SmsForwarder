@@ -11,7 +11,6 @@ import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody
-import okhttp3.internal.http.HttpHeaders
 import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -45,17 +44,17 @@ class LoggingInterceptor(private val logId: Long) : HttpLoggingInterceptor("cust
         }
         val logBody = level == Level.BODY || level == Level.PARAM
         val logHeaders = level == Level.BODY || level == Level.HEADERS
-        val requestBody = request.body()
+        val requestBody = request.body
         val hasRequestBody = requestBody != null
         val protocol = connection?.protocol() ?: Protocol.HTTP_1_1
 
         try {
-            val requestStartMessage = "--> ${request.method()} ${request.url()} $protocol"
+            val requestStartMessage = "--> ${request.method} ${request.url} $protocol"
             log(requestStartMessage)
 
             if (logHeaders) {
-                val headers = request.headers()
-                for (i in 0 until headers.size()) {
+                val headers = request.headers
+                for (i in 0 until headers.size) {
                     log("\t${headers.name(i)}: ${headers.value(i)}")
                 }
             }
@@ -71,7 +70,7 @@ class LoggingInterceptor(private val logId: Long) : HttpLoggingInterceptor("cust
             onError(e)
         } finally {
             if (level != Level.PARAM) {
-                log("--> END ${request.method()}")
+                log("--> END ${request.method}")
             }
         }
     }
@@ -89,26 +88,26 @@ class LoggingInterceptor(private val logId: Long) : HttpLoggingInterceptor("cust
         }
         val builder = response.newBuilder()
         val clone = builder.build()
-        var responseBody = clone.body()
+        var responseBody = clone.body
         val logBody = level == Level.BODY || level == Level.PARAM
         val logHeaders = level == Level.BODY || level == Level.HEADERS
 
         try {
-            log("<-- ${clone.code()} ${clone.message()} ${clone.request().url()} ($tookMs ms）")
+            log("<-- ${clone.code} ${clone.message} ${clone.request.url} ($tookMs ms）")
             if (logHeaders) {
                 log(" ")
-                val headers = clone.headers()
-                for (i in 0 until headers.size()) {
+                val headers = clone.headers
+                for (i in 0 until headers.size) {
                     log("\t${headers.name(i)}: ${headers.value(i)}")
                 }
                 log(" ")
             }
 
-            if (logBody && HttpHeaders.hasBody(clone)) {
-                if (HttpUtils.isPlaintext(responseBody?.contentType())) {
-                    val body = responseBody?.string()
+            if (logBody && responseBody != null) {
+                if (HttpUtils.isPlaintext(responseBody.contentType())) {
+                    val body = responseBody.string()
                     log("\tbody:$body")
-                    responseBody = ResponseBody.create(responseBody?.contentType(), body ?: "")
+                    responseBody = ResponseBody.create(responseBody.contentType(), body)
                     return response.newBuilder().body(responseBody).build()
                 } else {
                     log("\tbody: maybe [file part] , too large too print , ignored!")

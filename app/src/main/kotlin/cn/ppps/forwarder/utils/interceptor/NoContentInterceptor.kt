@@ -22,8 +22,8 @@ class NoContentInterceptor(private val logId: Long) : Interceptor {
         val originalResponse = chain.proceed(chain.request())
 
         //HTTP Status 201-299 都算成功
-        if (originalResponse.code() in 201..299) {
-            val response = "HTTP Status " + originalResponse.code() + " " + originalResponse.message()
+        if (originalResponse.code in 201..299) {
+            val response = "HTTP Status " + originalResponse.code + " " + originalResponse.message
             Log.d(TAG, response)
             /*
             // 创建一个空的响应体

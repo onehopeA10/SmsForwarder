@@ -245,7 +245,7 @@ class WebhookUtils {
                         request.okproxyAuthenticator { _: Route?, response: Response ->
                             //设置代理服务器账号密码
                             val credential = Credentials.basic(setting.proxyUsername, setting.proxyPassword)
-                            response.request().newBuilder()
+                            response.request.newBuilder()
                                 .header("Proxy-Authorization", credential)
                                 .build()
                         }

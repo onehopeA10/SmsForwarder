@@ -478,7 +478,7 @@ class PhoneUtils private constructor() {
                     try {
                         val response = client.newCall(request).execute()
                         if (response.isSuccessful) {
-                            val responseData = response.body()?.string()
+                            val responseData = response.body?.string()
                             Log.i(TAG, "getPhoneArea: $responseData")
                             if (responseData != null) {
                                 val jsonObject = JSONObject(responseData)

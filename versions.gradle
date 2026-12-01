@@ -4,7 +4,7 @@ import java.util.regex.Pattern
 def build_versions = [:]
 build_versions.version_code = 56
 build_versions.version_name = "3.5.1"
-build_versions.min_sdk = 19
+build_versions.min_sdk = 26
 build_versions.compile_sdk = 34
 build_versions.target_sdk = 33
 build_versions.build_tools = "34.0.0"
@@ -32,7 +32,7 @@ versions.rxbinding = "2.2.0"
 versions.butterknife = "10.2.3"
 versions.runner = "1.4.0"
 versions.gson = "2.10.1" //https://github.com/google/gson
-versions.okhttp3 = "3.12.13" //不可升级，为了支持 API 19
+versions.okhttp3 = "4.12.0"
 versions.leakcanary = "2.14" //https://github.com/square/leakcanary
 versions.lifecycle = "2.2.0"
 versions.kotlin = '1.7.21'

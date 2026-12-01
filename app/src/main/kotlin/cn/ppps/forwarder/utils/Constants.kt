@@ -144,7 +144,7 @@ const val TYPE_SOCKET = 15
 
 //前台服务
 const val FRONT_NOTIFY_ID = 0x1010
-const val FRONT_CHANNEL_ID = "cn.ppps.forwarder"
+const val FRONT_CHANNEL_ID = "cn.ppps.forwarder.low"
 const val FRONT_CHANNEL_NAME = "SmsForwarder Foreground Service"
 const val LOCATION_NOTIFY_ID = 0x1011
 const val LOCATION_CHANNEL_ID = "cn.ppps.forwarder.location"
