@@ -25,6 +25,7 @@ import cn.ppps.forwarder.receiver.BatteryReceiver
 import cn.ppps.forwarder.receiver.BluetoothReceiver
 import cn.ppps.forwarder.receiver.LockScreenReceiver
 import cn.ppps.forwarder.receiver.NetworkChangeReceiver
+import cn.ppps.forwarder.receiver.SmsInboxObserver
 import cn.ppps.forwarder.service.BluetoothScanService
 import cn.ppps.forwarder.service.ForegroundService
 import cn.ppps.forwarder.service.HttpServerService
@@ -237,6 +238,9 @@ class App : Application(), Configuration.Provider by Core {
             registerReceiver(lockScreenReceiver, lockScreenFilter)
             //靠近听筒关屏
             ProximitySensorScreenHelper.refresh(this)
+            if (SettingUtils.enableSms) {
+                SmsInboxObserver.register(this)
+            }
 
         } catch (e: Exception) {
             e.printStackTrace()

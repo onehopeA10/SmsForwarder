@@ -1,7 +1,8 @@
 apply plugin: 'com.xuexiang.xrouter'
 apply plugin: 'kotlin-kapt'
 //apply plugin: 'android-aspectjx'
-apply plugin: 'com.xuexiang.xaop'
+// 自用关闭 XAOP / AspectJ
+// apply plugin: 'com.xuexiang.xaop'
 
 //自动添加依赖
 configurations.each { configuration ->
@@ -19,7 +20,7 @@ configurations.each { configuration ->
         //XUtil工具类
         configuration.dependencies.add(dependencies.create(deps.xlibrary.xutil_core))
         configuration.dependencies.add(dependencies.create(deps.xlibrary.xutil_sub))
-        //XAOP切片
+        // 仅保留 XAOP 注解/工具类，不启用 AspectJ 织入
         configuration.dependencies.add(dependencies.create(deps.xlibrary.xaop_runtime))
         //XUpdate版本更新
         configuration.dependencies.add(dependencies.create(deps.xlibrary.xupdate))
@@ -50,6 +51,11 @@ configurations.each { configuration ->
 
 configurations.configureEach {
     resolutionStrategy.force deps.okhttp3
+    resolutionStrategy.force "com.squareup.okio:okio:2.8.0"
+    resolutionStrategy.force "org.jetbrains.kotlin:kotlin-stdlib:$versions.kotlin"
+    resolutionStrategy.force "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$versions.kotlin"
+    resolutionStrategy.force "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$versions.kotlin"
+    resolutionStrategy.force "org.jetbrains.kotlin:kotlin-stdlib-common:$versions.kotlin"
 }
 
 /*

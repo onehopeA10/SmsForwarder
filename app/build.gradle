@@ -20,9 +20,7 @@ plugins {
  * debug / test 全部关闭（避免 Windows 文件锁）
  * ================================
  */
-ext.enableXaop = gradle.startParameter.taskNames.any { name ->
-    name.toLowerCase().contains("release")
-}
+ext.enableXaop = false
 println "[XAOP] enable = ${enableXaop}, tasks = ${gradle.startParameter.taskNames}"
 
 def keyProps = new Properties()
@@ -110,10 +108,9 @@ android {
             // 调试模式开关
             debuggable false
             jniDebuggable false
-            // 移除无用的资源
-            shrinkResources true
-            // 代码混淆开关
-            minifyEnabled true
+            // 自用正式包关闭混淆/资源压缩，避免 R8/XAOP 拖慢打包、增加崩溃风险
+            shrinkResources false
+            minifyEnabled false
             // 混淆配置
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             if (isNeedPackage.toBoolean()) {
@@ -237,6 +234,7 @@ android {
     }
     lint {
         abortOnError false
+        checkReleaseBuilds false
     }
     namespace 'cn.ppps.forwarder'
 

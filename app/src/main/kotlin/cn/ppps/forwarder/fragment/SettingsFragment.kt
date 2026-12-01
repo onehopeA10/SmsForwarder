@@ -38,6 +38,7 @@ import cn.ppps.forwarder.databinding.FragmentSettingsBinding
 import cn.ppps.forwarder.entity.SimInfo
 import cn.ppps.forwarder.fragment.client.CloneFragment
 import cn.ppps.forwarder.receiver.BootCompletedReceiver
+import cn.ppps.forwarder.receiver.SmsInboxObserver
 import cn.ppps.forwarder.service.BluetoothScanService
 import cn.ppps.forwarder.service.ForegroundService
 import cn.ppps.forwarder.service.LocationService
@@ -378,12 +379,16 @@ class SettingsFragment : BaseFragment<FragmentSettingsBinding?>(), View.OnClickL
                                 return
                             }
                             // 处理权限请求成功的逻辑
+                            SmsInboxObserver.register(requireContext())
                             XToastUtils.info(R.string.toast_granted_all)
                         }
                     })
             }
         }
         sbEnableSms.isChecked = SettingUtils.enableSms
+        if (SettingUtils.enableSms) {
+            SmsInboxObserver.register(requireContext())
+        }
     }
 
     //转发通话

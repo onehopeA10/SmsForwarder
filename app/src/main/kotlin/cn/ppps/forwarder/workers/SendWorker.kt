@@ -82,8 +82,15 @@ class SendWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                     timestampPrev = timestamp
                 }
 
-                val ruleList: List<Rule> = Core.rule.getRuleList(msgInfo.type, 1, simSlot)
+                var ruleList: List<Rule> = Core.rule.getRuleList(msgInfo.type, 1, simSlot)
+                // 卡槽识别失败时，不要把 SIM1/SIM2 规则全部丢掉
+                if (ruleList.isEmpty() && msgInfo.type == "sms" && msgInfo.simSlot < 0) {
+                    ruleList = Core.rule.getRuleList(msgInfo.type, 1, "SIM1") +
+                            Core.rule.getRuleList(msgInfo.type, 1, "SIM2")
+                    Log.d(TAG, "simSlot unknown, fallback matched ${ruleList.size} rules")
+                }
                 if (ruleList.isEmpty()) {
+                    Log.e(TAG, "no enabled rule for type=${msgInfo.type}, simSlot=$simSlot")
                     return@withContext Result.failure(workDataOf("send" to "failed"))
                 }
 
